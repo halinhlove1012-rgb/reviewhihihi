@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review truyện</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#c9a67c;--ink:#2b2118;--muted:#4f3e2e;--label:#f7f0e3;--lk:#2b2118;--lm:#7a6955;--stitch:#bda57f;--film:#a8392a;--book:#2f5d46;--star:#2b2118;--field:#efe4d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#3a2d22;--ink:#f3e8d6;--muted:#c4b29a;--label:#4a3b2f;--lk:#f3e8d6;--lm:#c4b29a;--stitch:#6f5a46;--film:#ff9a85;--book:#8fd0a8;--star:#f3e8d6;--field:#3e3126}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#3a2d22;--ink:#f3e8d6;--muted:#c4b29a;--label:#4a3b2f;--lk:#f3e8d6;--lm:#c4b29a;--stitch:#6f5a46;--film:#ff9a85;--book:#8fd0a8;--star:#f3e8d6;--field:#3e3126}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;cursor:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22%3E%3Cg transform=%22translate(2 38) rotate(-45)%22 stroke=%22%231f2a44%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%220,0 9,-3.6 9,3.6%22 fill=%22%23d9b45a%22/%3E%3Cpath d=%22M0 0H8%22 fill=%22none%22/%3E%3Crect x=%229%22 y=%22-4.2%22 width=%223%22 height=%228.4%22 fill=%22%23b8903a%22/%3E%3Crect x=%2212%22 y=%22-4.2%22 width=%229%22 height=%228.4%22 fill=%22%231f2a44%22/%3E%3Crect x=%2221%22 y=%22-5%22 width=%2219%22 height=%2210%22 rx=%222%22 fill=%22%23335c85%22/%3E%3Crect x=%2226%22 y=%22-6.4%22 width=%2210%22 height=%222%22 rx=%221%22 fill=%22%23d9b45a%22/%3E%3C/g%3E%3C/svg%3E') 2 38,auto}
+dialog::backdrop{cursor:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22%3E%3Cg transform=%22translate(2 38) rotate(-45)%22 stroke=%22%231f2a44%22 stroke-width=%221.2%22%3E%3Cpolygon points=%220,0 9,-3.6 9,3.6%22 fill=%22%23d9b45a%22/%3E%3Crect x=%2212%22 y=%22-4.2%22 width=%229%22 height=%228.4%22 fill=%22%231f2a44%22/%3E%3Crect x=%2221%22 y=%22-5%22 width=%2219%22 height=%2210%22 rx=%222%22 fill=%22%23335c85%22/%3E%3C/g%3E%3C/svg%3E') 2 38,auto}
+body{margin:0;color:var(--ink);font:400 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .5 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url(%23n)%27/%3E%3C/svg%3E"),var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:56px 20px 88px}
+h1,h3,h2{font-family:Fraunces,Georgia,serif;margin:0}
+h1{font-weight:600;font-size:clamp(40px,8vw,64px);line-height:1;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sub{margin:10px 0 0;color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{height:42px;padding:0 20px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;font-weight:600;cursor:pointer}
+#add,.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.88}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stats{margin:0 0 20px;font:400 13px/1.5 "Space Mono",monospace;color:var(--muted)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+#tabs{display:inline-flex;gap:2px;padding:3px;border:1.5px solid var(--ink);border-radius:999px;background:var(--label)}
+.tab{border:0;background:transparent;color:var(--lk);padding:4px 16px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--lk);color:var(--label)}
+.bar input,.bar select{height:40px;border:1.5px solid var(--ink);background:var(--field);border-radius:10px;padding:0 12px;color:var(--ink)}
+.bar input{flex:1;min-width:150px}
+.bar input::placeholder{color:var(--muted)}
+option{background:var(--label);color:var(--lk)}
+.entry{position:relative;background:var(--label);color:var(--lk);border-radius:6px;padding:22px 26px 14px;margin-bottom:18px;box-shadow:0 1px 0 rgba(0,0,0,.15),0 8px 16px -10px rgba(60,35,10,.55)}
+.entry::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--stitch);border-radius:3px;pointer-events:none}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h3{font-weight:600;font-size:24px;line-height:1.25}
+.stars{letter-spacing:2px;font-size:16px;white-space:nowrap;color:var(--star)}
+.stars s{text-decoration:none;opacity:.22}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px;color:var(--lm);font-size:14px}
+mark{background:none;border:1.5px solid currentColor;border-radius:4px;padding:0 8px;font:400 12px/20px "Space Mono",monospace}
+mark.film{color:var(--film)}mark.book{color:var(--book)}
+.text{margin:12px 0 8px;max-width:62ch;white-space:pre-wrap;line-height:1.7}
+.acts{display:flex;gap:16px;justify-content:flex-end;font-size:14px}
+.link{background:none;border:0;padding:0;color:var(--lm);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.link:hover{color:var(--lk)}
+.foot .link{color:var(--muted)}.foot .link:hover{color:var(--ink)}
+.empty{padding:28px;border:1.5px dashed var(--ink);border-radius:8px;text-align:center;color:var(--muted)}
+.foot{margin-top:36px;text-align:center}
+dialog{width:min(500px,calc(100% - 24px));padding:24px;border:1.5px solid var(--stitch);border-radius:10px;background:var(--label);color:var(--lk);box-shadow:0 24px 48px -12px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(30,18,8,.55)}
+form{display:grid;gap:14px}
+h2{font-weight:600;font-size:26px}
+label{display:grid;gap:4px;font-size:14px;color:var(--lm)}
+label input,label select,textarea{border:1.5px solid var(--stitch);background:transparent;color:var(--lk);border-radius:8px;padding:8px 12px;font-size:16px}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rate{display:flex;gap:2px}
+.rate button{background:none;border:0;font-size:30px;line-height:1;padding:0 2px;color:var(--stitch);cursor:pointer}
+.rate button.on{color:var(--lk)}
+.dfoot{display:flex;justify-content:flex-end;gap:10px}
+dialog .btn{color:var(--lk);border-color:var(--lk)}
+dialog .btn.fill{background:var(--lk);color:var(--label)}
+@media (max-width:540px){.wrap{padding-top:36px}.entry{padding:20px 20px 12px}.row{grid-template-columns:1fr}}
+
+.ttl{display:flex;align-items:flex-end;gap:12px}
+.cup{width:58px;height:58px;color:var(--ink);margin-bottom:4px;flex:none}
+.cup .s{transform-box:fill-box;opacity:.55}
+.entry{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:start}
+.cover{width:92px;height:138px;border-radius:4px;object-fit:cover;border:1.5px solid var(--lk);box-shadow:0 2px 0 rgba(0,0,0,.2),0 8px 14px -8px rgba(60,35,10,.7)}
+.cover.ph{display:grid;place-items:center;font:600 44px/1 Fraunces,Georgia,serif}
+.cover.ph.film{background:color-mix(in srgb,var(--film) 22%,var(--label));color:var(--film)}
+.cover.ph.book{background:color-mix(in srgb,var(--book) 22%,var(--label));color:var(--book)}
+.entry.want .cover{filter:grayscale(.7);opacity:.85}
+.stars em{font:400 13px/1 "Be Vietnam Pro",sans-serif;letter-spacing:0;color:var(--lm)}
+mark.st{background:var(--lk);color:var(--label);border-color:var(--lk)}
+mark.st.want{background:none;color:var(--lm);border-style:dashed}
+mark.st.doing::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.cover-field{display:flex;gap:14px;align-items:center}
+.cprev{width:60px;height:90px;border:1.5px dashed var(--stitch);border-radius:4px;background:center/cover;flex:none}
+label.file input{padding:6px 0;border:0;font-size:14px}
+@media (prefers-reduced-motion:no-preference){
+.cup .s{animation:steam 2.6s ease-in-out infinite}
+.cup .s2{animation-delay:.8s}.cup .s3{animation-delay:1.6s}
+@keyframes steam{0%{transform:translateY(5px);opacity:0}35%{opacity:.8}100%{transform:translateY(-7px);opacity:0}}
+mark.st.doing::before{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+}
+@media (max-width:540px){.entry{grid-template-columns:70px minmax(0,1fr);gap:14px}.cover{width:70px;height:105px}.cup{width:46px;height:46px}}
+[hidden]{display:none!important}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px;color:var(--lm)}
+.bar2{flex:1;max-width:240px;height:8px;border:1.5px solid var(--lk);border-radius:99px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--book)}
+.acts{flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.bar2 i{transition:width .4s ease}}
+details.sum{margin:12px 0 0;max-width:62ch}
+details.sum summary{font:400 12px/1.6 "Space Mono",monospace;color:var(--lm)}
+details.sum p{font-style:italic;margin:8px 0 0;padding-left:12px;border-left:2px solid var(--stitch);white-space:pre-wrap;line-height:1.7}
+#f-sum{min-height:96px}
+.entry .text,details.sum p{font-size:14px}
+.url{display:inline-block;margin-top:8px;font:400 13px/1.5 "Space Mono",monospace;color:var(--lk);text-underline-offset:4px;word-break:break-all}
+.tags{margin-top:10px;font-size:14px;color:var(--lm)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <div class="ttl"><h1>Review truyện</h1><svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="s s1" d="M24 20c-3-3 3-5 0-9"/><path class="s s2" d="M32 20c-3-3 3-5 0-9"/><path class="s s3" d="M40 20c-3-3 3-5 0-9"/><path d="M16 28h32v8a14 14 0 0 1-14 14h-4A14 14 0 0 1 16 36z" fill="var(--label)"/><path d="M48 31h3a5 5 0 0 1 0 10h-4"/><path d="M12 54h40"/></g><ellipse cx="32" cy="29" rx="14" ry="2.2" fill="var(--film)" opacity=".5"/></svg></div>
+      
+    </div>
+    <button class="btn" id="add">+ Ghi mới</button>
+  </div>
+
+  <p class="stats" id="stats"></p>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="tìm..." aria-label="Tìm kiếm">
+    <select id="st" aria-label="Trạng thái"><option value="all">mọi trạng thái</option><option value="done">đã đọc</option><option value="doing">đang đọc</option><option value="want">muốn đọc</option></select>
+    <select id="sort" aria-label="Sắp xếp">
+      <option value="new">mới nhất</option>
+      <option value="top">điểm cao</option>
+      <option value="low">điểm thấp</option>
+    </select>
+  </div>
+
+  <div id="list"></div>
+  <div class="foot"><button class="link" id="theme">đổi sáng/tối</button></div>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dtitle">Ghi mới</h2>
+    <div class="row">
+      <label>trạng thái
+      <select id="f-status"><option value="done">Đã đọc</option><option value="doing">Đang đọc</option><option value="want">Muốn đọc</option></select>
+    </label>
+      <label>năm
+        <input id="f-year" type="number" min="1900" max="2100">
+      </label>
+    </div>
+    
+    <div class="row" id="prog" hidden><label>đọc tới chương<input id="f-ch" type="number" min="0"></label><label>tổng số chương (nếu biết)<input id="f-tot" type="number" min="0"></label></div>
+    <div class="cover-field"><div class="cprev" id="cprev"></div><div><label class="file">ảnh bìa / poster<input id="f-cover" type="file" accept="image/*"></label><button type="button" class="link" id="cclear" hidden>xóa ảnh</button></div></div>
+    <label>tên
+      <input id="f-title" required maxlength="120">
+    </label>
+    <label>tác giả / đạo diễn
+      <input id="f-creator" maxlength="80">
+    </label>
+    <div>
+      <div style="font-size:17px;color:var(--muted)">điểm</div>
+      <div class="rate" id="rate" role="radiogroup" aria-label="Chấm điểm"></div>
+    </div>
+    <label>link truyện (nếu có)
+      <input id="f-url" type="text" inputmode="url" placeholder="https://...">
+    </label>
+    <label>tóm tắt truyện
+      <textarea id="f-sum" placeholder="Truyện nói về gì?"></textarea>
+    </label>
+    <label>cảm nhận
+      <textarea id="f-text"></textarea>
+    </label>
+    <label>thể loại, cách nhau bằng dấu phẩy
+      <input id="f-tags">
+    </label>
+    <div class="dfoot">
+      <button type="button" class="btn" id="cancel">Hủy</button>
+      <button type="submit" class="btn fill">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY='review-sach-phim-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seed=[
+  {id:1,status:'done',title:'Nhà giả kim',creator:'Paulo Coelho',year:2026,rating:4,tags:['triết lý','phiêu lưu'],text:'Mỏng, đọc một buổi là xong. Thông điệp hơi lặp lại nhưng đọc lúc đang mông lung thì thấy được an ủi.',at:3,cover:'',ch:0,tot:0},
+  {id:2,status:'doing',title:'Cuốn truyện đang đọc dở',creator:'',year:2026,rating:0,tags:['trinh thám'],text:'Mới đọc được nửa, chưa biết hung thủ là ai.',at:2,cover:'',ch:45,tot:120},
+  {id:3,status:'want',title:'Truyện muốn đọc cuối tuần',creator:'',year:2026,rating:0,tags:['tình cảm'],text:'',at:1,cover:'',ch:0,tot:0}
+];
+const LB={done:'Đã đọc',doing:'Đang đọc',want:'Muốn đọc'};
+let data=[],filter='all',editing=null,rating=0,cover='';
+try{data=JSON.parse(localStorage.getItem(KEY)||'null')||seed}catch(e){data=seed}
+data=data.filter(x=>x.kind!=='film');
+data.forEach(x=>{x.status=x.status||'done';x.cover=x.cover||'';x.rating=x.rating||0;x.ch=x.ch||0;x.tot=x.tot||0;x.tags=x.tags||[];x.sum=x.sum||'';x.url=x.url||''});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Bộ nhớ trình duyệt đã đầy. Hãy xóa bớt ảnh bìa rồi thử lại.')}}
+const stars=n=>n?'★'.repeat(n)+'<s>'+'★'.repeat(5-n)+'</s>':'<em>chưa chấm</em>';
+function safeUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const o=new URL(u);return /^https?:$/.test(o.protocol)?o.href:''}catch(e){return ''}}
+function linkOf(x){const u=safeUrl(x.url);if(!u)return '';return `<a class="url" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Đọc truyện tại ${esc(new URL(u).hostname.replace(/^www\./,''))} ↗</a>`}
+function prog(x){
+  if(x.status!=='doing')return '';
+  if(!x.tot)return `<div class="prog"><span>${x.ch?'Đọc tới chương '+x.ch:'Chưa đọc chương nào'}</span></div>`;
+  const p=Math.min(100,Math.round(x.ch/x.tot*100));
+  return `<div class="prog"><div class="bar2" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div><span>Chương ${x.ch}/${x.tot} (${p}%)</span></div>`;
+}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value,st=$('#st').value;
+  let r=data.filter(x=>(st==='all'||x.status===st)&&(!q||(x.title+x.creator+x.text+x.sum+x.tags.join(' ')).toLowerCase().includes(q)));
+  r.sort((a,b)=>s==='top'?b.rating-a.rating||b.at-a.at:s==='low'?(a.rating||9)-(b.rating||9)||b.at-a.at:b.at-a.at);
+  const rated=data.filter(x=>x.rating),avg=rated.length?(rated.reduce((t,x)=>t+x.rating,0)/rated.length).toFixed(1):'–';
+  const n=k=>data.filter(x=>x.status===k).length;
+  $('#stats').textContent=`${data.length} truyện (TB ${avg}/5) · đang đọc ${n('doing')} · danh sách chờ ${n('want')}`;
+  $('#list').innerHTML=r.length?r.map(x=>`
+    <article class="entry ${x.status}">
+      ${x.cover?`<img class="cover" src="${x.cover}" alt="Ảnh bìa ${esc(x.title)}">`:`<div class="cover ph book" aria-hidden="true">${esc(x.title.trim().charAt(0).toUpperCase())}</div>`}
+      <div class="body">
+        <div class="head"><h3>${esc(x.title)}</h3><span class="stars" aria-label="${x.rating?x.rating+' trên 5 sao':'chưa chấm'}">${stars(x.rating)}</span></div>
+        <div class="meta">${x.status!=='done'?`<mark class="st ${x.status}">${LB[x.status]}</mark>`:''}${[x.creator,x.year].filter(Boolean).map(esc).join(', ')}</div>
+        ${linkOf(x)}
+        ${prog(x)}
+        ${x.sum?`<details class="sum"><summary>Tóm tắt truyện</summary><p>${esc(x.sum)}</p></details>`:''}
+        ${x.text?`<p class="text">${esc(x.text)}</p>`:''}
+        ${x.tags.length?`<div class="tags">${x.tags.map(t=>'#'+esc(t)).join(' ')}</div>`:''}
+        <div class="acts">${x.status==='doing'?`<button class="link" data-m="${x.id}">−1</button><button class="link" data-p="${x.id}">+1 chương</button>`:''}<button class="link" data-e="${x.id}">sửa</button><button class="link" data-d="${x.id}">xóa</button></div>
+      </div>
+    </article>`).join(''):
+    `<p class="empty">${data.length?'Không có gì khớp. Thử đổi bộ lọc hoặc từ khóa.':'Chưa có truyện nào. Bấm “+ Ghi mới” để thêm truyện đầu tiên.'}</p>`;
+}
+function drawRate(){
+  $('#rate').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===rating}" aria-label="${i} sao" data-r="${i}" class="${i<=rating?'on':''}">★</button>`).join('');
+}
+function drawCover(){$('#cprev').style.backgroundImage=cover?`url(${cover})`:'';$('#cclear').hidden=!cover}
+function drawProg(){$('#prog').hidden=$('#f-status').value!=='doing'}
+function openForm(x){
+  editing=x?x.id:null;
+  $('#dtitle').textContent=x?'Sửa review':'Ghi mới';
+  $('#f-status').value=x?x.status:'done';
+  $('#f-ch').value=x&&x.ch?x.ch:'';$('#f-tot').value=x&&x.tot?x.tot:'';drawProg();
+  $('#f-year').value=x?x.year||'':new Date().getFullYear();
+  $('#f-title').value=x?x.title:'';
+  $('#f-creator').value=x?x.creator:'';
+  $('#f-tags').value=x?x.tags.join(', '):'';
+  $('#f-text').value=x?x.text:'';
+  $('#f-sum').value=x?x.sum||'':'';
+  $('#f-url').value=x?x.url||'':'';
+  $('#f-cover').value='';cover=x?x.cover:'';drawCover();
+  rating=x?x.rating:0;drawRate();
+  $('#dlg').showModal();$('#f-title').focus();
+}
+function readCover(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(240,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=Math.min(h,400);c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.75))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+$('#f-cover').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{cover=await readCover(f);drawCover()}catch(err){alert('Không đọc được ảnh này, thử ảnh khác nhé.')}};
+$('#cclear').onclick=()=>{cover='';$('#f-cover').value='';drawCover()};
+$('#f-status').onchange=drawProg;
+$('#add').onclick=()=>openForm();
+$('#cancel').onclick=()=>$('#dlg').close();
+$('#rate').onclick=e=>{const b=e.target.closest('button');if(b){rating=rating===+b.dataset.r?0:+b.dataset.r;drawRate()}};
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  let ch=Math.max(0,+$('#f-ch').value||0),tot=Math.max(0,+$('#f-tot').value||0);
+  if(tot&&ch>tot)ch=tot;
+  const item={status:$('#f-status').value,title:$('#f-title').value.trim(),creator:$('#f-creator').value.trim(),
+    year:+$('#f-year').value||null,rating,cover,ch,tot,tags:$('#f-tags').value.split(',').map(t=>t.trim()).filter(Boolean),text:$('#f-text').value.trim(),sum:$('#f-sum').value.trim(),url:safeUrl($('#f-url').value)};
+  if(editing){const i=data.findIndex(x=>x.id===editing);data[i]={...data[i],...item}}
+  else data.push({...item,id:Date.now(),at:Date.now()});
+  save();render();$('#dlg').close();
+};
+$('#list').onclick=e=>{
+  const g=a=>{const b=e.target.closest('['+a+']');return b&&data.find(x=>x.id===+b.getAttribute(a))};
+  const ed=g('data-e'),de=g('data-d'),pl=g('data-p'),mi=g('data-m');
+  if(ed)openForm(ed);
+  if(de&&confirm('Xóa review này?')){data=data.filter(x=>x!==de);save();render()}
+  if(pl){pl.ch++;if(pl.tot&&pl.ch>=pl.tot){pl.ch=pl.tot;pl.status='done'}save();render()}
+  if(mi&&mi.ch>0){mi.ch--;save();render()}
+};
+$('#q').oninput=render;$('#sort').onchange=render;$('#st').onchange=render;
+$('#theme').onclick=()=>{
+  const r=document.documentElement,dark=getComputedStyle(r).colorScheme==='dark';
+  r.dataset.theme=dark?'light':'dark';
+};
+render();
+</script>
+</body>
+</html>
